@@ -1,0 +1,6 @@
+{
+  "name": "365 Save Challenge",
+  "description": "A private, offline 365-day savings challenge board with ₹1 to ₹365 numbers, escalating consecutive missed-day penalties, and a sealed vault unlocked on Day 365.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

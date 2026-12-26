@@ -1,0 +1,130 @@
+<resources>
+    <string name="app_name">365 Save Challenge</string>
+
+    <!-- Navigation -->
+    <string name="nav_board">Board</string>
+    <string name="nav_discipline">Discipline</string>
+    <string name="nav_vault">Vault</string>
+
+    <!-- General & Accessibility -->
+    <string name="cd_rules_info">Challenge rules and privacy details</string>
+    <string name="cd_close">Close</string>
+    <string name="cd_search">Search amount</string>
+    <string name="cd_clear_search">Clear search</string>
+    <string name="cd_welcome_art">Modern glass savings jar illustration</string>
+    <string name="cd_sealed_vault">Sealed emerald and brass savings vault</string>
+    <string name="cd_unlocked_vault">Unlocked golden savings vault celebration</string>
+    <string name="cd_offline_shield">Stored securely offline on this device</string>
+    <string name="cd_locked_amount">Amount hidden until Day 365</string>
+    <string name="cd_quick_pick">Pick a random available number</string>
+
+    <!-- Welcome -->
+    <string name="welcome_badge">OFFLINE · MANUAL TRACKER</string>
+    <string name="welcome_title">365 Save Challenge</string>
+    <string name="welcome_subtitle">Pick one number from ₹1 to ₹365 every day, save it manually, and unlock your secret total on Day 365.</string>
+    <string name="welcome_rule_one_title">One number per day</string>
+    <string name="welcome_rule_one_desc">Choose any available rupee slot from ₹1 to ₹365. Once confirmed, it is permanently removed.</string>
+    <string name="welcome_rule_two_title">No real money transfers</string>
+    <string name="welcome_rule_two_desc">Deposit into your own bank, UPI pot, or jar manually, then confirm inside the app.</string>
+    <string name="welcome_rule_three_title">Escalating missed-day penalties</string>
+    <string name="welcome_rule_three_desc">Missing consecutive days adds ₹10, ₹20, ₹30… per missed day. You can always continue.</string>
+    <string name="welcome_rule_four_title">Sealed vault privacy</string>
+    <string name="welcome_rule_four_desc">Your total savings and deposit history stay encrypted and hidden until all 365 days are complete.</string>
+    <string name="welcome_cta">Start My 365-Day Challenge</string>
+
+    <!-- Board -->
+    <string name="board_title">365 Save</string>
+    <string name="board_offline_pill">Manual · Encrypted</string>
+    <string name="board_day_label">Day %1$d of 365</string>
+    <string name="board_remaining_count">%1$d left</string>
+    <string name="board_streak_count">%1$d day streak</string>
+    <string name="board_missed_count">%1$d missed</string>
+    <string name="board_completed_today_title">Today\'s deposit is locked in</string>
+    <string name="board_completed_today_desc">Great discipline. Come back tomorrow to select your next number from the board.</string>
+    <string name="board_ready_title">Ready for today\'s pick</string>
+    <string name="board_ready_desc">Tap any available number below, deposit it manually, and lock it away.</string>
+    <string name="board_quick_pick">Quick Pick</string>
+    <string name="board_search_hint">Find amount (1–365)</string>
+    <string name="board_filter_all">All</string>
+    <string name="board_filter_1_100">₹1–100</string>
+    <string name="board_filter_101_200">₹101–200</string>
+    <string name="board_filter_201_300">₹201–300</string>
+    <string name="board_filter_301_365">₹301–365</string>
+    <string name="board_no_matches">No available numbers match this filter.</string>
+    <string name="board_challenge_complete_title">Challenge Complete!</string>
+    <string name="board_challenge_complete_desc">Every single number from ₹1 to ₹365 is sealed. Open the Vault to reveal your total and full history.</string>
+    <string name="board_open_vault">Open Vault</string>
+    <string name="board_already_saved_snackbar">You already locked in today\'s deposit. Return tomorrow for your next number.</string>
+    <string name="board_locked_snackbar">₹%1$d permanently removed from the board. Vault stays sealed until Day 365.</string>
+    <string name="board_missed_banner_title">%1$d missed %2$s detected</string>
+    <string name="board_missed_banner_desc">Penalty due: ₹%1$d (manual). You can continue today right away.</string>
+    <string name="board_missed_banner_action">View</string>
+
+    <!-- Deposit Sheet -->
+    <string name="sheet_deposit_badge">MANUAL DEPOSIT REQUIRED</string>
+    <string name="sheet_deposit_title">Lock in ₹%1$d</string>
+    <string name="sheet_deposit_disclaimer">This app never transfers real money. Please move ₹%1$d manually into your bank account, savings pot, or cash jar first.</string>
+    <string name="sheet_deposit_permanent_warning">Once confirmed, ₹%1$d is permanently removed from the board and cannot be selected again.</string>
+    <string name="sheet_deposit_penalty_title">Pending missed-day penalty: ₹%1$d</string>
+    <string name="sheet_deposit_penalty_desc">Set aside this extra penalty manually as well to keep your challenge honest. You can settle it on the Discipline tab anytime.</string>
+    <string name="sheet_deposit_attest">I have manually deposited ₹%1$d</string>
+    <string name="sheet_deposit_confirm">Confirm &amp; Remove Permanently</string>
+    <string name="sheet_deposit_cancel">Cancel</string>
+    <string name="sheet_deposit_error_duplicate">This number has already been used and cannot be picked again.</string>
+    <string name="sheet_deposit_error_daily">You have already completed today\'s deposit.</string>
+
+    <!-- Discipline / Progress -->
+    <string name="discipline_title">Discipline</string>
+    <string name="discipline_subtitle">Track consistency, streaks &amp; missed days without revealing savings.</string>
+    <string name="discipline_streak_current">Current Streak</string>
+    <string name="discipline_streak_best">Best Streak</string>
+    <string name="discipline_days_unit">%1$d d</string>
+    <string name="discipline_consistency_title">365-Day Matrix</string>
+    <string name="discipline_consistency_subtitle">Sealed dots hide rupee amounts until Day 365.</string>
+    <string name="legend_completed">Saved (sealed)</string>
+    <string name="legend_missed">Missed</string>
+    <string name="legend_today">Today</string>
+    <string name="legend_upcoming">Remaining</string>
+    <string name="penalty_formula_title">Consecutive Missed-Day Penalties</string>
+    <string name="penalty_formula_desc">Each consecutive day you miss increases the manual penalty by ₹10. Completing today\'s deposit resets the streak counter and lets you continue.</string>
+    <string name="penalty_pending_title">Pending Penalty Balance</string>
+    <string name="penalty_settled_title">Total Penalties Settled</string>
+    <string name="penalty_mark_settled">I\'ve Deposited Penalty Manually</string>
+    <string name="penalty_none_title">Spotless Record</string>
+    <string name="penalty_none_desc">Zero missed days so far. Keep showing up one number at a time.</string>
+    <string name="missed_log_title">Missed Days Log</string>
+    <string name="missed_day_row_label">Missed Day · Streak #%1$d</string>
+    <string name="missed_day_settled">Settled</string>
+    <string name="missed_day_pending">Pending</string>
+    <string name="penalty_settled_snackbar">Pending penalty marked as manually settled.</string>
+
+    <!-- Vault -->
+    <string name="vault_title">Vault</string>
+    <string name="vault_sealed_badge">SEALED UNTIL DAY 365</string>
+    <string name="vault_masked_amount">₹ ••,•••</string>
+    <string name="vault_days_left">%1$d deposits left to unlock</string>
+    <string name="vault_hidden_history_title">Saving History is Sealed</string>
+    <string name="vault_hidden_history_desc">Individual amounts, daily logs, and your total savings stay hidden and encrypted until all 365 numbers are completed.</string>
+    <string name="vault_unlocked_badge">CHALLENGE COMPLETE</string>
+    <string name="vault_unlocked_title">Your Vault is Open</string>
+    <string name="vault_total_saved_label">Total Principal Saved</string>
+    <string name="vault_penalties_label">Total Missed-Day Penalties</string>
+    <string name="vault_combined_label">Combined Commitment</string>
+    <string name="vault_history_title">Complete Saving History</string>
+    <string name="vault_history_day">Day %1$d</string>
+    <string name="vault_security_title">On-Device Security</string>
+    <string name="vault_security_aes">Encrypted with AES-256-GCM via Android Keystore</string>
+    <string name="vault_security_offline">100% offline — no internet permission requested</string>
+    <string name="vault_security_backup">Cloud backups and device transfers disabled</string>
+    <string name="vault_security_no_money">Manual ledger only — never connects to banks or transfers money</string>
+    <string name="vault_reset_button">Reset Challenge</string>
+    <string name="vault_reset_dialog_title">Reset entire challenge?</string>
+    <string name="vault_reset_dialog_desc">This permanently wipes all encrypted progress, missed-day logs, and vault records on this device. This action cannot be undone.</string>
+    <string name="vault_reset_confirm">Wipe &amp; Start Over</string>
+    <string name="vault_new_challenge">Start New 365 Challenge</string>
+    <string name="vault_cancel">Cancel</string>
+
+    <!-- Rules Dialog -->
+    <string name="rules_dialog_title">How 365 Save Works</string>
+    <string name="rules_close">Got it</string>
+</resources>
