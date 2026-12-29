@@ -127,4 +127,96 @@
     <!-- Rules Dialog -->
     <string name="rules_dialog_title">How 365 Save Works</string>
     <string name="rules_close">Got it</string>
+
+    <!-- Daily Reminder Notifications -->
+    <string name="cd_reminder_settings">Daily reminder notification settings</string>
+    <string name="reminder_channel_name">Daily Save Reminder</string>
+    <string name="reminder_channel_desc">Gentle daily nudges to lock in one number before midnight without showing savings totals.</string>
+    <string name="reminder_card_title">Daily Reminder</string>
+    <string name="reminder_status_on">On · %1$s daily</string>
+    <string name="reminder_status_off">Off · Tap to set a reminder</string>
+    <string name="reminder_dialog_title">Daily Reminder</string>
+    <string name="reminder_dialog_desc">Get a private daily alert at your chosen time. It skips automatically if you already saved today.</string>
+    <string name="reminder_toggle_label">Enable daily alert</string>
+    <string name="reminder_time_label">Reminder time</string>
+    <string name="reminder_change_time">Change time</string>
+    <string name="reminder_hide_picker">Done picking time</string>
+    <string name="reminder_privacy_note">Never shows total savings or past amounts in notifications.</string>
+    <string name="reminder_test_button">Send Test Notification</string>
+    <string name="reminder_permission_denied">Notification permission is off. Enable it in phone Settings to receive daily reminders.</string>
+    <string name="reminder_save_button">Save Reminder</string>
+    <string name="reminder_saved_snackbar">Daily reminder set for %1$s.</string>
+    <string name="reminder_disabled_snackbar">Daily reminder turned off.</string>
+    <string name="reminder_test_sent_snackbar">Test notification sent.</string>
+    <string name="reminder_notif_title">Day %1$d awaits · 365 Save</string>
+    <string name="reminder_notif_body">Pick one available number today before midnight to avoid a ₹%1$d missed-day penalty.</string>
+    <string name="reminder_notif_test_title">Reminder Active · 365 Save</string>
+    <string name="reminder_notif_test_body">You\'ll receive a gentle private reminder here at %1$s whenever today\'s deposit is still open.</string>
+
+    <!-- Separate Penalty Reminder & Visible Penalty Balance -->
+    <string name="penalty_channel_name">Penalty Balance Reminder</string>
+    <string name="penalty_channel_desc">Separate alert showing your exact pending missed-day penalty balance and next escalation.</string>
+    <string name="penalty_reminder_section_title">Penalty Alert (Separate)</string>
+    <string name="penalty_reminder_section_desc">Sends a separate notification showing how much penalty is pending. Skips automatically when penalty is ₹0.</string>
+    <string name="penalty_reminder_toggle_label">Enable penalty reminder</string>
+    <string name="penalty_reminder_time_label">Penalty alert time</string>
+    <string name="penalty_reminder_test_button">Send Test Penalty Alert</string>
+    <string name="penalty_reminder_saved_snackbar">Reminders saved · Save: %1$s · Penalty: %2$s</string>
+    <string name="penalty_reminder_status_both">Save: %1$s · Penalty: %2$s</string>
+    <string name="penalty_reminder_status_only">Penalty alert: %1$s daily</string>
+    <string name="penalty_notif_title">Pending Penalty: ₹%1$d · 365 Save</string>
+    <string name="penalty_notif_body">You have %1$d unsettled missed %2$s (₹%3$d due manually). Missing today adds +₹%4$d.</string>
+    <string name="penalty_notif_test_title">Penalty Alert Active · ₹%1$d Pending</string>
+    <string name="penalty_notif_test_body">Current pending penalty: ₹%1$d. If you miss today, penalty increases by +₹%2$d.</string>
+    <string name="board_penalty_pending_label">Pending Penalty</string>
+    <string name="board_penalty_total_label">Total Penalty</string>
+    <string name="board_penalty_next_label">Next miss: +₹%1$d</string>
+    <string name="discipline_penalty_summary_title">Penalty Balance</string>
+
+    <!-- Language Switcher -->
+    <string name="language_card_title">Language</string>
+    <string name="language_english">English</string>
+    <string name="language_hindi">हिन्दी</string>
+    <string name="cd_toggle_language">Switch app language</string>
+    <string name="lang_chip_switch">हिं</string>
+
+    <!-- 4-Digit PIN App Lock -->
+    <string name="pin_card_title">App Lock (4-Digit PIN)</string>
+    <string name="pin_status_on">On · Protected on launch</string>
+    <string name="pin_status_off">Off · Tap to set a 4-digit PIN</string>
+    <string name="pin_action_change">Change</string>
+    <string name="pin_action_turn_off">Turn Off</string>
+    <string name="pin_unlock_title">Enter Your PIN</string>
+    <string name="pin_unlock_subtitle">Unlock 365 Save Challenge to continue.</string>
+    <string name="pin_setup_title">Create 4-Digit PIN</string>
+    <string name="pin_setup_subtitle">Keep your challenge progress and penalties private.</string>
+    <string name="pin_confirm_title">Confirm Your PIN</string>
+    <string name="pin_confirm_subtitle">Re-enter the same 4 digits to lock your app.</string>
+    <string name="pin_disable_title">Verify Current PIN</string>
+    <string name="pin_disable_subtitle">Enter your existing PIN to turn off App Lock.</string>
+    <string name="pin_error_wrong">Incorrect PIN. Please try again.</string>
+    <string name="pin_error_mismatch">PINs did not match. Try again.</string>
+    <string name="pin_enabled_snackbar">4-digit App Lock enabled.</string>
+    <string name="pin_disabled_snackbar">App Lock turned off.</string>
+    <string name="pin_changed_snackbar">App Lock PIN updated.</string>
+    <string name="cd_pin_backspace">Delete last digit</string>
+    <string name="cd_pin_cancel">Cancel PIN setup</string>
+
+    <!-- Milestone Badges & Confetti -->
+    <string name="milestones_title">Milestone Badges</string>
+    <string name="milestones_subtitle">Celebrate consistency — rupee amounts stay hidden until Day 365.</string>
+    <string name="milestone_progress_count">%1$d / %2$d days</string>
+    <string name="milestone_celebration_badge">MILESTONE UNLOCKED</string>
+    <string name="milestone_celebration_title">Day %1$d Badge Earned!</string>
+    <string name="milestone_celebration_subtitle">%1$s — Vault stays sealed until Day 365.</string>
+    <string name="milestone_name_1">First Step</string>
+    <string name="milestone_name_7">First Week</string>
+    <string name="milestone_name_14">Fortnight</string>
+    <string name="milestone_name_30">One Month</string>
+    <string name="milestone_name_60">Two Months</string>
+    <string name="milestone_name_100">Century Club</string>
+    <string name="milestone_name_180">Halfway Hero</string>
+    <string name="milestone_name_250">Steady Pillar</string>
+    <string name="milestone_name_300">Final Stretch</string>
+    <string name="milestone_name_365">Vault Master</string>
 </resources>

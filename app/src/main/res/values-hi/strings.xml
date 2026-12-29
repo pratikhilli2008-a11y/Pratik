@@ -1,0 +1,222 @@
+<resources>
+    <string name="app_name">365 Save Challenge</string>
+
+    <!-- Navigation -->
+    <string name="nav_board">बोर्ड</string>
+    <string name="nav_discipline">अनुशासन</string>
+    <string name="nav_vault">वॉल्ट</string>
+
+    <!-- General & Accessibility -->
+    <string name="cd_rules_info">चुनौती के नियम और गोपनीयता जानकारी</string>
+    <string name="cd_close">बंद करें</string>
+    <string name="cd_search">राशि खोजें</string>
+    <string name="cd_clear_search">खोज साफ़ करें</string>
+    <string name="cd_welcome_art">आधुनिक कांच के बचत जार का चित्र</string>
+    <string name="cd_sealed_vault">बंद और सुरक्षित बचत वॉल्ट</string>
+    <string name="cd_unlocked_vault">खुला हुआ सुनहरा बचत वॉल्ट</string>
+    <string name="cd_offline_shield">इस फ़ोन पर सुरक्षित रूप से ऑफ़लाइन सेव</string>
+    <string name="cd_locked_amount">दिन 365 तक राशि छिपी हुई है</string>
+    <string name="cd_quick_pick">कोई उपलब्ध संख्या चुनें</string>
+
+    <!-- Welcome -->
+    <string name="welcome_badge">ऑफ़लाइन · मैन्युअल ट्रैकर</string>
+    <string name="welcome_title">365 सेव चैलेंज</string>
+    <string name="welcome_subtitle">हर दिन ₹1 से ₹365 में से एक संख्या चुनें, खुद जमा करें, और 365वें दिन अपनी गुप्त कुल बचत खोलें।</string>
+    <string name="welcome_rule_one_title">हर दिन एक संख्या</string>
+    <string name="welcome_rule_one_desc">₹1 से ₹365 तक कोई भी उपलब्ध संख्या चुनें। कन्फर्म होने पर वह हमेशा के लिए हट जाती है।</string>
+    <string name="welcome_rule_two_title">कोई असली पैसा ट्रांसफ़र नहीं</string>
+    <string name="welcome_rule_two_desc">पैसा खुद अपने बैंक, UPI पॉट या गुल्लक में जमा करें, फिर ऐप में कन्फर्म करें।</string>
+    <string name="welcome_rule_three_title">लगातार दिन छूटने पर बढ़ती पेनल्टी</string>
+    <string name="welcome_rule_three_desc">लगातार दिन छूटने पर ₹10, ₹20, ₹30… पेनल्टी बढ़ती है। आप कभी भी आगे जारी रख सकते हैं।</string>
+    <string name="welcome_rule_four_title">सील वॉल्ट गोपनीयता</string>
+    <string name="welcome_rule_four_desc">कुल बचत और जमा इतिहास एन्क्रिप्ट होकर पूरे 365 दिन तक छिपा रहता है।</string>
+    <string name="welcome_cta">मेरा 365-दिन चैलेंज शुरू करें</string>
+
+    <!-- Board -->
+    <string name="board_title">365 सेव</string>
+    <string name="board_offline_pill">मैन्युअल · एन्क्रिप्टेड</string>
+    <string name="board_day_label">दिन %1$d / 365</string>
+    <string name="board_remaining_count">%1$d बाकी</string>
+    <string name="board_streak_count">%1$d दिन स्ट्रीक</string>
+    <string name="board_missed_count">%1$d छूटे</string>
+    <string name="board_completed_today_title">आज का जमा लॉक हो गया</string>
+    <string name="board_completed_today_desc">शानदार अनुशासन! अब कल आकर अगली संख्या चुनें।</string>
+    <string name="board_ready_title">आज की संख्या चुनें</string>
+    <string name="board_ready_desc">नीचे उपलब्ध किसी भी संख्या पर टैप करें, खुद जमा करें और लॉक कर दें।</string>
+    <string name="board_quick_pick">क्विक पिक</string>
+    <string name="board_search_hint">राशि खोजें (1–365)</string>
+    <string name="board_filter_all">सभी</string>
+    <string name="board_filter_1_100">₹1–100</string>
+    <string name="board_filter_101_200">₹101–200</string>
+    <string name="board_filter_201_300">₹201–300</string>
+    <string name="board_filter_301_365">₹301–365</string>
+    <string name="board_no_matches">इस फ़िल्टर में कोई उपलब्ध संख्या नहीं है।</string>
+    <string name="board_challenge_complete_title">चैलेंज पूरा हुआ!</string>
+    <string name="board_challenge_complete_desc">₹1 से ₹365 की सभी संख्याएँ पूरी हो गई हैं। कुल बचत और इतिहास देखने के लिए वॉल्ट खोलें।</string>
+    <string name="board_open_vault">वॉल्ट खोलें</string>
+    <string name="board_already_saved_snackbar">आज की राशि पहले ही लॉक हो चुकी है। कल अगली संख्या चुनें।</string>
+    <string name="board_locked_snackbar">₹%1$d बोर्ड से हमेशा के लिए हट गया। वॉल्ट दिन 365 तक सील रहेगा।</string>
+    <string name="board_missed_banner_title">%1$d छूटे %2$s मिले</string>
+    <string name="board_missed_banner_desc">बाकी पेनल्टी: ₹%1$d (मैन्युअल)। आप आज तुरंत आगे बढ़ सकते हैं।</string>
+    <string name="board_missed_banner_action">देखें</string>
+
+    <!-- Deposit Sheet -->
+    <string name="sheet_deposit_badge">मैन्युअल जमा ज़रूरी</string>
+    <string name="sheet_deposit_title">₹%1$d लॉक करें</string>
+    <string name="sheet_deposit_disclaimer">यह ऐप कभी असली पैसा ट्रांसफ़र नहीं करता। पहले अपने बैंक, पॉट या गुल्लक में ₹%1$d खुद जमा करें।</string>
+    <string name="sheet_deposit_permanent_warning">कन्फर्म करने के बाद ₹%1$d बोर्ड से हमेशा के लिए हट जाएगा और दोबारा नहीं चुना जा सकेगा।</string>
+    <string name="sheet_deposit_penalty_title">बाकी छूटे-दिन की पेनल्टी: ₹%1$d</string>
+    <string name="sheet_deposit_penalty_desc">इस अतिरिक्त पेनल्टी को भी खुद अलग जमा करें। आप इसे अनुशासन टैब में कभी भी क्लियर मार्क कर सकते हैं।</string>
+    <string name="sheet_deposit_attest">मैंने ₹%1$d खुद जमा कर दिए हैं</string>
+    <string name="sheet_deposit_confirm">कन्फर्म करें और हमेशा के लिए हटाएँ</string>
+    <string name="sheet_deposit_cancel">रद्द करें</string>
+    <string name="sheet_deposit_error_duplicate">यह संख्या पहले ही उपयोग हो चुकी है।</string>
+    <string name="sheet_deposit_error_daily">आप आज की राशि पहले ही जमा कर चुके हैं।</string>
+
+    <!-- Discipline / Progress -->
+    <string name="discipline_title">अनुशासन</string>
+    <string name="discipline_subtitle">बिना बचत दिखाए स्ट्रीक, बैज और छूटे हुए दिन ट्रैक करें।</string>
+    <string name="discipline_streak_current">वर्तमान स्ट्रीक</string>
+    <string name="discipline_streak_best">सर्वश्रेष्ठ स्ट्रीक</string>
+    <string name="discipline_days_unit">%1$d दिन</string>
+    <string name="discipline_consistency_title">365-दिन मैट्रिक्स</string>
+    <string name="discipline_consistency_subtitle">सील डॉट्स दिन 365 तक राशि छिपाकर रखते हैं।</string>
+    <string name="legend_completed">सेव (सील)</string>
+    <string name="legend_missed">छूटा</string>
+    <string name="legend_today">आज</string>
+    <string name="legend_upcoming">बाकी</string>
+    <string name="penalty_formula_title">लगातार दिन छूटने की पेनल्टी</string>
+    <string name="penalty_formula_desc">हर लगातार छूटे दिन पेनल्टी ₹10 बढ़ती जाती है। आज जमा करते ही स्ट्रीक फिर से शुरू हो जाती है।</string>
+    <string name="penalty_pending_title">बाकी पेनल्टी राशि</string>
+    <string name="penalty_settled_title">कुल चुकता पेनल्टी</string>
+    <string name="penalty_mark_settled">मैंने पेनल्टी खुद जमा कर दी है</string>
+    <string name="penalty_none_title">बढ़िया रिकॉर्ड</string>
+    <string name="penalty_none_desc">अब तक एक भी दिन नहीं छूटा। ऐसे ही आगे बढ़ते रहें।</string>
+    <string name="missed_log_title">छूटे हुए दिनों का रिकॉर्ड</string>
+    <string name="missed_day_row_label">छूटा दिन · क्रम #%1$d</string>
+    <string name="missed_day_settled">चुकता</string>
+    <string name="missed_day_pending">बाकी</string>
+    <string name="penalty_settled_snackbar">बाकी पेनल्टी चुकता मार्क कर दी गई।</string>
+
+    <!-- Vault -->
+    <string name="vault_title">वॉल्ट</string>
+    <string name="vault_sealed_badge">दिन 365 तक सील</string>
+    <string name="vault_masked_amount">₹ ••,•••</string>
+    <string name="vault_days_left">खुलने में %1$d जमा बाकी</string>
+    <string name="vault_hidden_history_title">बचत इतिहास सील है</string>
+    <string name="vault_hidden_history_desc">आपकी कुल बचत और हर दिन की राशि पूरे 365 दिन तक एन्क्रिप्ट होकर छिपी रहेगी।</string>
+    <string name="vault_unlocked_badge">चैलेंज पूरा हुआ</string>
+    <string name="vault_unlocked_title">आपका वॉल्ट खुल गया</string>
+    <string name="vault_total_saved_label">कुल जमा बचत</string>
+    <string name="vault_penalties_label">कुल पेनल्टी</string>
+    <string name="vault_combined_label">कुल योग</string>
+    <string name="vault_history_title">पूरा बचत इतिहास</string>
+    <string name="vault_history_day">दिन %1$d</string>
+    <string name="vault_security_title">फ़ोन की सुरक्षा</string>
+    <string name="vault_security_aes">Android Keystore से AES-256-GCM एन्क्रिप्शन</string>
+    <string name="vault_security_offline">100% ऑफ़लाइन — इंटरनेट अनुमति नहीं</string>
+    <string name="vault_security_backup">क्लाउड बैकअप और डिवाइस ट्रांसफ़र बंद</string>
+    <string name="vault_security_no_money">सिर्फ़ मैन्युअल ट्रैकर — बैंक या पैसा ट्रांसफ़र नहीं</string>
+    <string name="vault_reset_button">चैलेंज रीसेट करें</string>
+    <string name="vault_reset_dialog_title">पूरा चैलेंज रीसेट करें?</string>
+    <string name="vault_reset_dialog_desc">इससे इस फ़ोन का सारा एन्क्रिप्टेड डेटा, छूटे दिनों का रिकॉर्ड और वॉल्ट हमेशा के लिए हट जाएगा।</string>
+    <string name="vault_reset_confirm">साफ़ करें और नया शुरू करें</string>
+    <string name="vault_new_challenge">नया 365 चैलेंज शुरू करें</string>
+    <string name="vault_cancel">रद्द करें</string>
+
+    <!-- Rules Dialog -->
+    <string name="rules_dialog_title">365 सेव कैसे काम करता है</string>
+    <string name="rules_close">समझ गया</string>
+
+    <!-- Daily Reminder Notifications -->
+    <string name="cd_reminder_settings">दैनिक रिमाइंडर सेटिंग्स</string>
+    <string name="reminder_channel_name">दैनिक बचत रिमाइंडर</string>
+    <string name="reminder_channel_desc">बिना कुल बचत दिखाए आधी रात से पहले एक संख्या जमा करने का रिमाइंडर।</string>
+    <string name="reminder_card_title">दैनिक रिमाइंडर</string>
+    <string name="reminder_status_on">चालू · रोज़ %1$s</string>
+    <string name="reminder_status_off">बंद · रिमाइंडर सेट करने के लिए टैप करें</string>
+    <string name="reminder_dialog_title">दैनिक रिमाइंडर</string>
+    <string name="reminder_dialog_desc">अपनी पसंद के समय पर प्राइवेट अलर्ट पाएँ। आज जमा हो चुका हो तो अलर्ट अपने-आप स्किप होगा।</string>
+    <string name="reminder_toggle_label">दैनिक अलर्ट चालू करें</string>
+    <string name="reminder_time_label">रिमाइंडर समय</string>
+    <string name="reminder_change_time">समय बदलें</string>
+    <string name="reminder_hide_picker">हो गया</string>
+    <string name="reminder_privacy_note">नोटिफ़िकेशन में कभी कुल बचत या पुरानी राशि नहीं दिखती।</string>
+    <string name="reminder_test_button">टेस्ट नोटिफ़िकेशन भेजें</string>
+    <string name="reminder_permission_denied">नोटिफ़िकेशन अनुमति बंद है। फ़ोन सेटिंग्स में जाकर इसे चालू करें।</string>
+    <string name="reminder_save_button">रिमाइंडर सेव करें</string>
+    <string name="reminder_saved_snackbar">दैनिक रिमाइंडर %1$s के लिए सेट हुआ।</string>
+    <string name="reminder_disabled_snackbar">दैनिक रिमाइंडर बंद कर दिया गया।</string>
+    <string name="reminder_test_sent_snackbar">टेस्ट नोटिफ़िकेशन भेजा गया।</string>
+    <string name="reminder_notif_title">दिन %1$d बाकी · 365 सेव</string>
+    <string name="reminder_notif_body">₹%1$d पेनल्टी से बचने के लिए आज रात से पहले एक संख्या चुनें।</string>
+    <string name="reminder_notif_test_title">रिमाइंडर चालू · 365 सेव</string>
+    <string name="reminder_notif_test_body">अगर आज का जमा बाकी होगा, तो आपको रोज़ %1$s पर प्राइवेट रिमाइंडर मिलेगा।</string>
+
+    <!-- Separate Penalty Reminder & Visible Penalty Balance -->
+    <string name="penalty_channel_name">पेनल्टी बैलेंस रिमाइंडर</string>
+    <string name="penalty_channel_desc">बाकी छूटे-दिन की पेनल्टी और अगली बढ़ोतरी बताने वाला अलग अलर्ट।</string>
+    <string name="penalty_reminder_section_title">पेनल्टी अलर्ट (अलग)</string>
+    <string name="penalty_reminder_section_desc">अलग नोटिफ़िकेशन में बताता है कि कितनी पेनल्टी बाकी है। ₹0 होने पर अपने-आप स्किप होता है।</string>
+    <string name="penalty_reminder_toggle_label">पेनल्टी रिमाइंडर चालू करें</string>
+    <string name="penalty_reminder_time_label">पेनल्टी अलर्ट समय</string>
+    <string name="penalty_reminder_test_button">टेस्ट पेनल्टी अलर्ट भेजें</string>
+    <string name="penalty_reminder_saved_snackbar">रिमाइंडर सेव · बचत: %1$s · पेनल्टी: %2$s</string>
+    <string name="penalty_reminder_status_both">बचत: %1$s · पेनल्टी: %2$s</string>
+    <string name="penalty_reminder_status_only">पेनल्टी अलर्ट: रोज़ %1$s</string>
+    <string name="penalty_notif_title">बाकी पेनल्टी: ₹%1$d · 365 सेव</string>
+    <string name="penalty_notif_body">%1$d छूटे %2$s की पेनल्टी बाकी है (₹%3$d मैन्युअल)। आज छूटने पर +₹%4$d और जुड़ेगा।</string>
+    <string name="penalty_notif_test_title">पेनल्टी अलर्ट चालू · ₹%1$d बाकी</string>
+    <string name="penalty_notif_test_body">वर्तमान बाकी पेनल्टी: ₹%1$d। आज छूटने पर पेनल्टी +₹%2$d बढ़ेगी।</string>
+    <string name="board_penalty_pending_label">बाकी पेनल्टी</string>
+    <string name="board_penalty_total_label">कुल पेनल्टी</string>
+    <string name="board_penalty_next_label">अगली चूक: +₹%1$d</string>
+    <string name="discipline_penalty_summary_title">पेनल्टी बैलेंस</string>
+
+    <!-- Language Switcher -->
+    <string name="language_card_title">भाषा (Language)</string>
+    <string name="language_english">English</string>
+    <string name="language_hindi">हिन्दी</string>
+    <string name="cd_toggle_language">ऐप की भाषा बदलें</string>
+    <string name="lang_chip_switch">EN</string>
+
+    <!-- 4-Digit PIN App Lock -->
+    <string name="pin_card_title">ऐप लॉक (4-अंकों का PIN)</string>
+    <string name="pin_status_on">चालू · खुलने पर सुरक्षित</string>
+    <string name="pin_status_off">बंद · 4-अंकों का PIN सेट करें</string>
+    <string name="pin_action_change">बदलें</string>
+    <string name="pin_action_turn_off">बंद करें</string>
+    <string name="pin_unlock_title">अपना PIN डालें</string>
+    <string name="pin_unlock_subtitle">365 सेव चैलेंज खोलने के लिए PIN दर्ज करें।</string>
+    <string name="pin_setup_title">4-अंकों का PIN बनाएँ</string>
+    <string name="pin_setup_subtitle">अपनी प्रोग्रेस और पेनल्टी को निजी रखें।</string>
+    <string name="pin_confirm_title">PIN की पुष्टि करें</string>
+    <string name="pin_confirm_subtitle">ऐप लॉक करने के लिए वही 4 अंक फिर से डालें।</string>
+    <string name="pin_disable_title">मौजूदा PIN डालें</string>
+    <string name="pin_disable_subtitle">ऐप लॉक बंद करने के लिए मौजूदा PIN दर्ज करें।</string>
+    <string name="pin_error_wrong">गलत PIN। कृपया फिर से कोशिश करें।</string>
+    <string name="pin_error_mismatch">दोनों PIN अलग हैं। फिर से प्रयास करें।</string>
+    <string name="pin_enabled_snackbar">4-अंकों का ऐप लॉक चालू हो गया।</string>
+    <string name="pin_disabled_snackbar">ऐप लॉक बंद कर दिया गया।</string>
+    <string name="pin_changed_snackbar">ऐप लॉक PIN अपडेट हो गया।</string>
+    <string name="cd_pin_backspace">आख़िरी अंक हटाएँ</string>
+    <string name="cd_pin_cancel">PIN सेटअप रद्द करें</string>
+
+    <!-- Milestone Badges & Confetti -->
+    <string name="milestones_title">माइलस्टोन बैज</string>
+    <string name="milestones_subtitle">अपनी नियमितता का जश्न मनाएँ — कुल बचत दिन 365 तक छिपी रहेगी।</string>
+    <string name="milestone_progress_count">%1$d / %2$d दिन</string>
+    <string name="milestone_celebration_badge">माइलस्टोन अनलॉक</string>
+    <string name="milestone_celebration_title">दिन %1$d बैज मिला!</string>
+    <string name="milestone_celebration_subtitle">%1$s — वॉल्ट दिन 365 तक सील रहेगा।</string>
+    <string name="milestone_name_1">पहला कदम</string>
+    <string name="milestone_name_7">पहला हफ़्ता</string>
+    <string name="milestone_name_14">दो हफ़्ते</string>
+    <string name="milestone_name_30">एक महीना</string>
+    <string name="milestone_name_60">दो महीने</string>
+    <string name="milestone_name_100">सेंचुरी क्लब</string>
+    <string name="milestone_name_180">आधा सफ़र</string>
+    <string name="milestone_name_250">मज़बूत स्तंभ</string>
+    <string name="milestone_name_300">अंतिम पड़ाव</string>
+    <string name="milestone_name_365">वॉल्ट मास्टर</string>
+</resources>

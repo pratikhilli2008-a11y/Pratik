@@ -30,12 +30,14 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.Lock
+import androidx.compose.material.icons.outlined.Notifications
 import androidx.compose.material.icons.outlined.Shield
 import androidx.compose.material.icons.outlined.WarningAmber
 import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.LocalFireDepartment
+import androidx.compose.material.icons.rounded.NotificationsActive
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.Shuffle
 import androidx.compose.material3.Button
@@ -82,6 +84,8 @@ fun BoardScreen(
     onFilterSelected: (NumberRangeFilter) -> Unit,
     onSearchQueryChange: (String) -> Unit,
     onOpenRules: () -> Unit,
+    onOpenReminders: () -> Unit,
+    onToggleLanguage: () -> Unit,
     onOpenDiscipline: () -> Unit,
     onOpenVault: () -> Unit,
     modifier: Modifier = Modifier
@@ -136,16 +140,50 @@ fun BoardScreen(
                             )
                         }
                     }
-                    IconButton(
-                        onClick = onOpenRules,
-                        modifier = Modifier.testTag("board_rules_button")
-                    ) {
-                        Icon(
-                            imageVector = Icons.Outlined.Info,
-                            contentDescription = stringResource(R.string.cd_rules_info),
-                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                            modifier = Modifier.size(22.dp)
-                        )
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        TextButton(
+                            onClick = onToggleLanguage,
+                            modifier = Modifier
+                                .heightIn(min = 48.dp)
+                                .testTag("board_language_toggle_button")
+                        ) {
+                            Text(
+                                text = stringResource(R.string.lang_chip_switch),
+                                style = MaterialTheme.typography.labelLarge,
+                                color = MaterialTheme.colorScheme.primary
+                            )
+                        }
+                        IconButton(
+                            onClick = onOpenReminders,
+                            modifier = Modifier.testTag("board_reminder_button")
+                        ) {
+                            val anyAlertOn = state.reminderSettings.enabled || state.reminderSettings.penaltyEnabled
+                            Icon(
+                                imageVector = if (anyAlertOn) {
+                                    Icons.Rounded.NotificationsActive
+                                } else {
+                                    Icons.Outlined.Notifications
+                                },
+                                contentDescription = stringResource(R.string.cd_reminder_settings),
+                                tint = if (anyAlertOn) {
+                                    MaterialTheme.colorScheme.primary
+                                } else {
+                                    MaterialTheme.colorScheme.onSurfaceVariant
+                                },
+                                modifier = Modifier.size(22.dp)
+                            )
+                        }
+                        IconButton(
+                            onClick = onOpenRules,
+                            modifier = Modifier.testTag("board_rules_button")
+                        ) {
+                            Icon(
+                                imageVector = Icons.Outlined.Info,
+                                contentDescription = stringResource(R.string.cd_rules_info),
+                                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                                modifier = Modifier.size(22.dp)
+                            )
+                        }
                     }
                 }
             }
@@ -268,6 +306,72 @@ fun BoardScreen(
                                     ),
                                     modifier = Modifier.weight(1f)
                                 )
+                            }
+
+                            // Always-visible Penalty Status Bar (does NOT reveal principal savings!)
+                            Surface(
+                                shape = RoundedCornerShape(14.dp),
+                                color = if (snapshot.pendingPenaltyAmount > 0) {
+                                    MaterialTheme.colorScheme.errorContainer
+                                } else {
+                                    MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.14f)
+                                },
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .clip(RoundedCornerShape(14.dp))
+                                    .clickable { onOpenDiscipline() }
+                                    .testTag("hero_penalty_summary_bar")
+                            ) {
+                                Row(
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .heightIn(min = 48.dp)
+                                        .padding(horizontal = 14.dp, vertical = 10.dp),
+                                    horizontalArrangement = Arrangement.SpaceBetween,
+                                    verticalAlignment = Alignment.CenterVertically
+                                ) {
+                                    Row(
+                                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                        verticalAlignment = Alignment.CenterVertically
+                                    ) {
+                                        Icon(
+                                            imageVector = Icons.Outlined.WarningAmber,
+                                            contentDescription = null,
+                                            tint = if (snapshot.pendingPenaltyAmount > 0) {
+                                                MaterialTheme.colorScheme.error
+                                            } else {
+                                                MaterialTheme.colorScheme.secondaryContainer
+                                            },
+                                            modifier = Modifier.size(18.dp)
+                                        )
+                                        Text(
+                                            text = "${stringResource(R.string.board_penalty_pending_label)}: ${
+                                                LocalDayClock.formatCurrencyInr(snapshot.pendingPenaltyAmount)
+                                            }",
+                                            style = MaterialTheme.typography.labelLarge.copy(
+                                                fontFamily = JetBrainsMono,
+                                                fontWeight = FontWeight.Bold
+                                            ),
+                                            color = if (snapshot.pendingPenaltyAmount > 0) {
+                                                MaterialTheme.colorScheme.onErrorContainer
+                                            } else {
+                                                MaterialTheme.colorScheme.onPrimary
+                                            }
+                                        )
+                                    }
+                                    Text(
+                                        text = stringResource(
+                                            R.string.board_penalty_next_label,
+                                            snapshot.nextMissedPenaltyAmount
+                                        ),
+                                        style = MaterialTheme.typography.labelSmall,
+                                        color = if (snapshot.pendingPenaltyAmount > 0) {
+                                            MaterialTheme.colorScheme.error
+                                        } else {
+                                            MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.85f)
+                                        }
+                                    )
+                                }
                             }
                         }
                     }

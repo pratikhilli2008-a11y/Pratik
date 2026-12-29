@@ -1,6 +1,9 @@
 package com.example.ui.state
 
+import com.example.data.local.LanguagePreferences
 import com.example.data.repository.ChallengeSnapshot
+import com.example.notifications.ReminderSettings
+import com.example.ui.components.PinFlowMode
 
 enum class AppDestination {
     BOARD,
@@ -26,6 +29,13 @@ sealed interface ChallengeUiState {
         val pendingSelectionAmount: Int? = null,
         val showRulesDialog: Boolean = false,
         val showResetDialog: Boolean = false,
+        val showReminderDialog: Boolean = false,
+        val reminderSettings: ReminderSettings = ReminderSettings(),
+        val languageCode: String = LanguagePreferences.LANG_ENGLISH,
+        val isPinEnabled: Boolean = false,
+        val isAppLocked: Boolean = false,
+        val pinFlowMode: PinFlowMode = PinFlowMode.NONE,
+        val activeCelebrationMilestone: Int? = null,
         val depositErrorMessage: String? = null
     ) : ChallengeUiState {
         val filteredAvailableNumbers: List<Int>

@@ -33,13 +33,16 @@ import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -49,7 +52,12 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.R
+import com.example.data.local.LanguagePreferences
+import com.example.ui.components.ConfettiCelebrationOverlay
 import com.example.ui.components.DepositConfirmSheet
+import com.example.ui.components.PinFlowMode
+import com.example.ui.components.PinLockScreen
+import com.example.ui.components.ReminderDialog
 import com.example.ui.components.RulesDialog
 import com.example.ui.screens.BoardScreen
 import com.example.ui.screens.ProgressScreen
@@ -66,29 +74,37 @@ fun Save365App(
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val snackbarHostState = remember { SnackbarHostState() }
-    val context = LocalContext.current
+    val baseContext = LocalContext.current
     val lifecycleOwner = LocalLifecycleOwner.current
 
-    // Re-sync date & missed-day penalties whenever user returns to the app
+    val activeLanguage = (uiState as? ChallengeUiState.Ready)?.languageCode
+        ?: remember { LanguagePreferences.loadLanguage(baseContext) }
+    val localizedContext = remember(baseContext, activeLanguage) {
+        LanguagePreferences.wrapContext(baseContext, activeLanguage)
+    }
+
+    // Re-sync date & missed-day penalties on resume; lock on background if PIN enabled
     DisposableEffect(lifecycleOwner) {
         val observer = LifecycleEventObserver { _, event ->
-            if (event == Lifecycle.Event.ON_RESUME) {
-                viewModel.refreshDateAndMissedDays()
+            when (event) {
+                Lifecycle.Event.ON_RESUME -> viewModel.refreshDateAndMissedDays()
+                Lifecycle.Event.ON_STOP -> viewModel.lockAppIfPinEnabled()
+                else -> Unit
             }
         }
         lifecycleOwner.lifecycle.addObserver(observer)
         onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
     }
 
-    LaunchedEffect(Unit) {
+    LaunchedEffect(activeLanguage) {
         viewModel.events.collect { event ->
             when (event) {
                 is UiEvent.ShowMessage -> snackbarHostState.showSnackbar(event.message)
                 is UiEvent.DepositLocked -> {
                     val msg = if (event.completedChallenge) {
-                        context.getString(R.string.board_challenge_complete_title)
+                        localizedContext.getString(R.string.board_challenge_complete_title)
                     } else {
-                        context.getString(R.string.board_locked_snackbar, event.amount)
+                        localizedContext.getString(R.string.board_locked_snackbar, event.amount)
                     }
                     snackbarHostState.showSnackbar(msg)
                 }
@@ -96,100 +112,153 @@ fun Save365App(
         }
     }
 
-    when (val state = uiState) {
-        ChallengeUiState.Loading -> {
-            Box(
-                modifier = Modifier.fillMaxSize(),
-                contentAlignment = Alignment.Center
-            ) {
-                CircularProgressIndicator(color = MaterialTheme.colorScheme.primary)
-            }
-        }
-
-        is ChallengeUiState.Ready -> {
-            if (!state.snapshot.isStarted) {
-                WelcomeScreen(onStartChallenge = viewModel::startChallenge)
-            } else {
-                // Return to Board tab when pressing back on secondary tabs
-                BackHandler(enabled = state.activeDestination != AppDestination.BOARD) {
-                    viewModel.selectDestination(AppDestination.BOARD)
+    CompositionLocalProvider(
+        LocalContext provides localizedContext,
+        LocalConfiguration provides localizedContext.resources.configuration,
+        LocalResources provides localizedContext.resources
+    ) {
+        when (val state = uiState) {
+            ChallengeUiState.Loading -> {
+                Box(
+                    modifier = Modifier.fillMaxSize(),
+                    contentAlignment = Alignment.Center
+                ) {
+                    CircularProgressIndicator(color = MaterialTheme.colorScheme.primary)
                 }
+            }
 
-                BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
-                    val useNavRail = maxWidth >= 600.dp
-
-                    Scaffold(
-                        containerColor = MaterialTheme.colorScheme.background,
-                        contentWindowInsets = WindowInsets.safeDrawing,
-                        snackbarHost = { SnackbarHost(hostState = snackbarHostState) },
-                        bottomBar = {
-                            if (!useNavRail) {
-                                Save365BottomBar(
-                                    activeDestination = state.activeDestination,
-                                    isComplete = state.snapshot.isComplete,
-                                    onSelect = viewModel::selectDestination
-                                )
-                            }
-                        }
-                    ) { innerPadding ->
-                        Row(
-                            modifier = Modifier
-                                .fillMaxSize()
-                                .padding(innerPadding)
-                        ) {
-                            if (useNavRail) {
-                                Save365NavRail(
-                                    activeDestination = state.activeDestination,
-                                    isComplete = state.snapshot.isComplete,
-                                    onSelect = viewModel::selectDestination
-                                )
-                            }
-
-                            Crossfade(
-                                targetState = state.activeDestination,
-                                label = "destination_crossfade",
-                                modifier = Modifier.weight(1f)
-                            ) { destination ->
-                                when (destination) {
-                                    AppDestination.BOARD -> BoardScreen(
-                                        state = state,
-                                        onNumberClick = viewModel::onNumberTapped,
-                                        onQuickPick = viewModel::quickPickAvailableNumber,
-                                        onFilterSelected = viewModel::selectFilter,
-                                        onSearchQueryChange = viewModel::updateSearchQuery,
-                                        onOpenRules = { viewModel.setRulesDialogVisible(true) },
-                                        onOpenDiscipline = { viewModel.selectDestination(AppDestination.DISCIPLINE) },
-                                        onOpenVault = { viewModel.selectDestination(AppDestination.VAULT) }
-                                    )
-                                    AppDestination.DISCIPLINE -> ProgressScreen(
-                                        state = state,
-                                        onSettlePenalties = viewModel::markPenaltiesSettled
-                                    )
-                                    AppDestination.VAULT -> VaultScreen(
-                                        state = state,
-                                        onRequestReset = { viewModel.setResetDialogVisible(true) },
-                                        onConfirmReset = viewModel::resetChallenge,
-                                        onDismissReset = { viewModel.setResetDialogVisible(false) }
-                                    )
-                                }
-                            }
-                        }
-                    }
-
-                    // Manual Deposit Confirmation Sheet
-                    state.pendingSelectionAmount?.let { amount ->
-                        DepositConfirmSheet(
-                            amount = amount,
-                            pendingPenaltyAmount = state.snapshot.pendingPenaltyAmount,
-                            errorMessage = state.depositErrorMessage,
-                            onConfirm = viewModel::confirmDeposit,
-                            onDismiss = viewModel::dismissDepositSheet
+            is ChallengeUiState.Ready -> {
+                when {
+                    // 4-Digit PIN Unlock Gate (blocks everything until unlocked!)
+                    state.isAppLocked -> {
+                        PinLockScreen(
+                            mode = PinFlowMode.UNLOCK,
+                            onVerifyPin = viewModel::verifyPinForUnlock,
+                            onSetNewPin = {},
+                            onDisablePin = { false },
+                            onCancel = null
                         )
                     }
 
-                    // Challenge Rules Dialog
-                    if (state.showRulesDialog) {
-                        RulesDialog(onDismiss = { viewModel.setRulesDialogVisible(false) })
+                    // PIN Setup / Change / Disable overlay
+                    state.pinFlowMode != PinFlowMode.NONE -> {
+                        PinLockScreen(
+                            mode = state.pinFlowMode,
+                            onVerifyPin = { false },
+                            onSetNewPin = viewModel::saveNewPin,
+                            onDisablePin = viewModel::verifyAndDisablePin,
+                            onCancel = viewModel::dismissPinFlow
+                        )
+                    }
+
+                    !state.snapshot.isStarted -> {
+                        WelcomeScreen(onStartChallenge = viewModel::startChallenge)
+                    }
+
+                    else -> {
+                        BackHandler(enabled = state.activeDestination != AppDestination.BOARD) {
+                            viewModel.selectDestination(AppDestination.BOARD)
+                        }
+
+                        BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
+                            val useNavRail = maxWidth >= 600.dp
+
+                            Scaffold(
+                                containerColor = MaterialTheme.colorScheme.background,
+                                contentWindowInsets = WindowInsets.safeDrawing,
+                                snackbarHost = { SnackbarHost(hostState = snackbarHostState) },
+                                bottomBar = {
+                                    if (!useNavRail) {
+                                        Save365BottomBar(
+                                            activeDestination = state.activeDestination,
+                                            isComplete = state.snapshot.isComplete,
+                                            onSelect = viewModel::selectDestination
+                                        )
+                                    }
+                                }
+                            ) { innerPadding ->
+                                Row(
+                                    modifier = Modifier
+                                        .fillMaxSize()
+                                        .padding(innerPadding)
+                                ) {
+                                    if (useNavRail) {
+                                        Save365NavRail(
+                                            activeDestination = state.activeDestination,
+                                            isComplete = state.snapshot.isComplete,
+                                            onSelect = viewModel::selectDestination
+                                        )
+                                    }
+
+                                    Crossfade(
+                                        targetState = state.activeDestination,
+                                        label = "destination_crossfade",
+                                        modifier = Modifier.weight(1f)
+                                    ) { destination ->
+                                        when (destination) {
+                                            AppDestination.BOARD -> BoardScreen(
+                                                state = state,
+                                                onNumberClick = viewModel::onNumberTapped,
+                                                onQuickPick = viewModel::quickPickAvailableNumber,
+                                                onFilterSelected = viewModel::selectFilter,
+                                                onSearchQueryChange = viewModel::updateSearchQuery,
+                                                onOpenRules = { viewModel.setRulesDialogVisible(true) },
+                                                onOpenReminders = { viewModel.setReminderDialogVisible(true) },
+                                                onToggleLanguage = viewModel::toggleLanguage,
+                                                onOpenDiscipline = { viewModel.selectDestination(AppDestination.DISCIPLINE) },
+                                                onOpenVault = { viewModel.selectDestination(AppDestination.VAULT) }
+                                            )
+                                            AppDestination.DISCIPLINE -> ProgressScreen(
+                                                state = state,
+                                                onSettlePenalties = viewModel::markPenaltiesSettled
+                                            )
+                                            AppDestination.VAULT -> VaultScreen(
+                                                state = state,
+                                                onOpenReminders = { viewModel.setReminderDialogVisible(true) },
+                                                onSelectLanguage = viewModel::setLanguage,
+                                                onOpenPinFlow = viewModel::openPinFlow,
+                                                onRequestReset = { viewModel.setResetDialogVisible(true) },
+                                                onConfirmReset = viewModel::resetChallenge,
+                                                onDismissReset = { viewModel.setResetDialogVisible(false) }
+                                            )
+                                        }
+                                    }
+                                }
+                            }
+
+                            // Manual Deposit Confirmation Sheet
+                            state.pendingSelectionAmount?.let { amount ->
+                                DepositConfirmSheet(
+                                    amount = amount,
+                                    pendingPenaltyAmount = state.snapshot.pendingPenaltyAmount,
+                                    errorMessage = state.depositErrorMessage,
+                                    onConfirm = viewModel::confirmDeposit,
+                                    onDismiss = viewModel::dismissDepositSheet
+                                )
+                            }
+
+                            // Challenge Rules Dialog
+                            if (state.showRulesDialog) {
+                                RulesDialog(onDismiss = { viewModel.setRulesDialogVisible(false) })
+                            }
+
+                            // Daily & Penalty Reminder Notification Dialog
+                            if (state.showReminderDialog) {
+                                ReminderDialog(
+                                    initialSettings = state.reminderSettings,
+                                    onSave = viewModel::saveReminderSettings,
+                                    onSendTestNotification = viewModel::sendTestReminderNotification,
+                                    onSendTestPenaltyNotification = viewModel::sendTestPenaltyNotification,
+                                    onDismiss = { viewModel.setReminderDialogVisible(false) }
+                                )
+                            }
+
+                            // Milestone Confetti Celebration Overlay
+                            ConfettiCelebrationOverlay(
+                                milestoneDay = state.activeCelebrationMilestone,
+                                onDismiss = viewModel::dismissMilestoneCelebration
+                            )
+                        }
                     }
                 }
             }

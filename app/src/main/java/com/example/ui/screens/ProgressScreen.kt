@@ -55,6 +55,7 @@ import com.example.data.local.MissedDayEntity
 import com.example.data.repository.ChallengeRepository
 import com.example.data.repository.MatrixCell
 import com.example.data.repository.MatrixCellStatus
+import com.example.ui.components.MilestoneBadgesCard
 import com.example.ui.state.ChallengeUiState
 import com.example.ui.theme.JetBrainsMono
 import kotlin.math.ceil
@@ -122,6 +123,126 @@ fun ProgressScreen(
                 }
             }
 
+            // Always-visible Penalty Balance Card
+            item {
+                Surface(
+                    shape = RoundedCornerShape(22.dp),
+                    color = if (snapshot.pendingPenaltyAmount > 0) {
+                        MaterialTheme.colorScheme.errorContainer.copy(alpha = 0.85f)
+                    } else {
+                        MaterialTheme.colorScheme.surfaceContainerLowest
+                    },
+                    border = BorderStroke(
+                        1.dp,
+                        if (snapshot.pendingPenaltyAmount > 0) {
+                            MaterialTheme.colorScheme.error.copy(alpha = 0.35f)
+                        } else {
+                            MaterialTheme.colorScheme.outlineVariant
+                        }
+                    ),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .testTag("discipline_penalty_balance_card")
+                ) {
+                    Column(
+                        modifier = Modifier.padding(18.dp),
+                        verticalArrangement = Arrangement.spacedBy(12.dp)
+                    ) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Text(
+                                text = stringResource(R.string.discipline_penalty_summary_title),
+                                style = MaterialTheme.typography.titleMedium,
+                                color = if (snapshot.pendingPenaltyAmount > 0) {
+                                    MaterialTheme.colorScheme.onErrorContainer
+                                } else {
+                                    MaterialTheme.colorScheme.onSurface
+                                }
+                            )
+                            Surface(
+                                shape = RoundedCornerShape(999.dp),
+                                color = if (snapshot.pendingPenaltyAmount > 0) {
+                                    MaterialTheme.colorScheme.error.copy(alpha = 0.14f)
+                                } else {
+                                    MaterialTheme.colorScheme.surfaceContainerHigh
+                                }
+                            ) {
+                                Text(
+                                    text = stringResource(
+                                        R.string.board_penalty_next_label,
+                                        snapshot.nextMissedPenaltyAmount
+                                    ),
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = if (snapshot.pendingPenaltyAmount > 0) {
+                                        MaterialTheme.colorScheme.error
+                                    } else {
+                                        MaterialTheme.colorScheme.onSurfaceVariant
+                                    },
+                                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
+                                )
+                            }
+                        }
+
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(12.dp)
+                        ) {
+                            Column(
+                                modifier = Modifier.weight(1f),
+                                verticalArrangement = Arrangement.spacedBy(2.dp)
+                            ) {
+                                Text(
+                                    text = stringResource(R.string.board_penalty_pending_label),
+                                    style = MaterialTheme.typography.labelMedium,
+                                    color = if (snapshot.pendingPenaltyAmount > 0) {
+                                        MaterialTheme.colorScheme.onErrorContainer.copy(alpha = 0.8f)
+                                    } else {
+                                        MaterialTheme.colorScheme.onSurfaceVariant
+                                    }
+                                )
+                                Text(
+                                    text = LocalDayClock.formatCurrencyInr(snapshot.pendingPenaltyAmount),
+                                    style = MaterialTheme.typography.headlineMedium.copy(
+                                        fontFamily = JetBrainsMono,
+                                        fontWeight = FontWeight.Bold
+                                    ),
+                                    color = if (snapshot.pendingPenaltyAmount > 0) {
+                                        MaterialTheme.colorScheme.error
+                                    } else {
+                                        MaterialTheme.colorScheme.onSurface
+                                    }
+                                )
+                            }
+                            Column(
+                                modifier = Modifier.weight(1f),
+                                verticalArrangement = Arrangement.spacedBy(2.dp)
+                            ) {
+                                Text(
+                                    text = stringResource(R.string.board_penalty_total_label),
+                                    style = MaterialTheme.typography.labelMedium,
+                                    color = if (snapshot.pendingPenaltyAmount > 0) {
+                                        MaterialTheme.colorScheme.onErrorContainer.copy(alpha = 0.8f)
+                                    } else {
+                                        MaterialTheme.colorScheme.onSurfaceVariant
+                                    }
+                                )
+                                Text(
+                                    text = LocalDayClock.formatCurrencyInr(snapshot.totalPenaltyAmount),
+                                    style = MaterialTheme.typography.headlineMedium.copy(
+                                        fontFamily = JetBrainsMono,
+                                        fontWeight = FontWeight.Bold
+                                    ),
+                                    color = MaterialTheme.colorScheme.onSurface
+                                )
+                            }
+                        }
+                    }
+                }
+            }
+
             // 365-Day Sealed Matrix (Zero rupee amounts revealed!)
             item {
                 Surface(
@@ -175,6 +296,11 @@ fun ProgressScreen(
                         }
                     }
                 }
+            }
+
+            // Amount-Free Milestone Badges
+            item {
+                MilestoneBadgesCard(completedDays = snapshot.completedCount)
             }
 
             // Escalating Penalty Formula Card
